@@ -74,3 +74,10 @@ and rejects empty or non-monotonic tables.
 All query methods take integer NTP seconds and throw `LeapSecondError` for
 anything else. Before the first entry the offset of the first entry is used;
 after the last entry the last offset is used.
+
+## Design notes
+
+The window stores values eagerly rather than keeping running aggregates. Running
+sums drift with floating point over long streams, and recomputing from a small
+buffer is cheap enough that the drift is not worth the speed.
+
